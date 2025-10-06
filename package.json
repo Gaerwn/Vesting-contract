@@ -1,0 +1,46 @@
+{
+  "name": "xterio-vesting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Вестинг токенов для команды: cliff + linear, revoke, события claim",
+  "scripts": {
+    "prepare": "husky install || echo skip",
+    "clean": "rimraf cache artifacts typechain",
+    "build": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "lint": "eslint . --ext .ts,.js",
+    "format": "prettier --write .",
+    "deploy": "ts-node scripts/deploy/deployTeamVesting.ts",
+    "create:schedule": "ts-node scripts/vesting/createSchedule.ts",
+    "claim": "ts-node scripts/vesting/claim.ts",
+    "revoke": "ts-node scripts/vesting/revoke.ts"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.8",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-etherscan": "^3.2.1",
+    "@types/chai": "^4.3.11",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "^22.5.4",
+    "chai": "^4.4.1",
+    "dotenv": "^16.4.5",
+    "eslint": "^8.57.0",
+    "ethereum-waffle": "^3.4.4",
+    "hardhat": "^2.22.15",
+    "hardhat-gas-reporter": "^1.0.10",
+    "prettier": "^3.3.3",
+    "rimraf": "^5.0.10",
+    "solidity-coverage": "^0.8.13",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "ethers": "^6.13.2",
+    "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^16.4.5"
+  }
+}
+
